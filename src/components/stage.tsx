@@ -1,12 +1,24 @@
 /** Shared Lucky Hour stage pieces (from the canvas). Server-safe — pure markup + CSS animation. */
 
 /** The Call & Win lockup (public/brand). `size` is the old text size; the image is ~2.2x that tall. Dark-background version — the whole app is dark. */
-export function Logo({ size = 20, tagline = false }: { size?: number; tagline?: boolean }) {
-  const h = Math.round(size * (tagline ? 2.9 : 2.2));
-  const [w0, h0] = tagline ? [1100, 491] : [1100, 415];
+import Image from "next/image";
+
+
+export function Logo() {
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={tagline ? "/brand/logo-full-dark.png" : "/brand/logo-dark.png"} alt="Call & Win" width={Math.round((h * w0) / h0)} height={h} style={{ display: "block", height: h, width: "auto" }} />
+    <Image
+      src="/brand/call-win-logo.png"
+      alt="Call & Win"
+      width={200}
+      height={100}
+      priority
+      style={{
+        display: "block",
+        width: "200px",
+        height: "auto",
+        objectFit: "contain",
+      }}
+    />
   );
 }
 

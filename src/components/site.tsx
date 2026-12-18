@@ -5,19 +5,17 @@ import { Icon, Logo, PHONE_PATH } from "./stage";
 export function SiteNav({ home = true }: { home?: boolean }) {
   return (
     <nav className="w-nav" aria-label="Main">
-      <Link href="/" aria-label="Call and Win home"><Logo size={25} /></Link>
+      <Link href="/" aria-label="Call and Win home"><Logo /></Link>
       {home ? (
         <div className="w-links">
           <a href="#how">How to play</a>
           <a href="#prizes">Prizes</a>
-          <Link href="/fairness">Fairness</Link>
           <a href="#faq">FAQ</a>
           <a href="#support">Support</a>
         </div>
       ) : (
         <div className="w-links">
           <Link href="/#how">How to play</Link>
-          <Link href="/fairness">Fairness</Link>
           <Link href="/#support">Support</Link>
         </div>
       )}
@@ -42,7 +40,7 @@ export function SiteFooter({ rate }: { rate: string }) {
     <footer style={{ borderTop: "1px solid #261150", padding: "28px 0 36px" }}>
       <div className="wrap" style={{ display: "flex", justifyContent: "space-between", gap: 20, flexWrap: "wrap", fontSize: 13, color: "#B5A8D9" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 6, maxWidth: 640 }}>
-          <Logo size={16} tagline />
+          <Logo />
           <span>
             Operated by {s.operator}
             {s.licence ? ` · Licence ${s.licence}` : ""} · 18+ only. Calls cost {rate}. Play for fun — set your own limits.
@@ -51,7 +49,6 @@ export function SiteFooter({ rate }: { rate: string }) {
         <div style={{ display: "flex", gap: 18, alignItems: "flex-end" }}>
           <Link href="/terms">Terms</Link>
           <Link href="/privacy">Privacy</Link>
-          <Link href="/fairness">Fairness</Link>
         </div>
       </div>
     </footer>
